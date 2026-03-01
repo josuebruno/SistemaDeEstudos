@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Cursos</title>
+  <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+  <div class="topbar">
+    <div class="top-left">
+      <span class="badge"><b>Cursos</b> + geração automática do cronograma</span>
+      <span class="badge">Regra: total planejado = 3,5 × horas do curso</span>
+    </div>
+    <div class="top-right">
+      <a class="btn" href="/">Voltar</a>
+      <a class="btn" href="/settings.html">Config</a>
+    </div>
+  </div>
+
+  <div class="container" style="grid-template-columns: 1fr 1fr;">
+    <div class="card side">
+      <div class="section">
+        <h3>Novo curso</h3>
+        <div class="helper">
+          Você só informa <b>horas do curso</b>. O sistema cria automaticamente:
+          <b>conteúdo</b> + <b>2x revisão/anotações</b> + <b>0,5x laboratório</b>.
+        </div>
+
+        <div style="margin-top:10px; display:grid; gap:10px;">
+          <input id="name" placeholder="Nome (ex.: Ansible para SysAdmin)"/>
+          <input id="hours" type="number" step="0.5" min="0.5" placeholder="Horas do curso (ex.: 20)"/>
+          <input id="startDate" type="date"/>
+          <button class="btn primary" id="createBtn">Criar e gerar cronograma</button>
+          <div class="helper" id="status"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <b>Melhorias de foco (já embutidas)</b>
+        <div class="helper" style="margin-top:8px;">
+          - “Próxima ação” no checklist reduz atrito e inicia mais rápido.<br/>
+          - Pomodoro registra foco automaticamente (reforço positivo).<br/>
+          - Dia fica verde ao bater meta (feedback visual imediato).<br/>
+          - Streak mostra consistência (sem precisar de motivação).
+        </div>
+      </div>
+    </div>
+
+    <div class="card side">
+      <div class="section">
+        <h3>Lista de cursos</h3>
+        <div id="list" class="helper">Carregando...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/courses.js"></script>
+</body>
+</html>

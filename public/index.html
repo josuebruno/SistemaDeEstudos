@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Calendário de Estudos</title>
+  <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+  <div class="topbar">
+    <div class="top-left">
+      <span class="badge"><b>Hoje</b>: <span id="todayLabel">--</span></span>
+      <span class="badge">Meta do dia: <span id="goalLabel">--</span></span>
+      <span class="badge">Feito hoje: <span id="doneLabel">--</span></span>
+      <span class="badge">Streak: <span id="streakLabel">0</span> 🔥</span>
+    </div>
+
+    <div class="top-right">
+      <span class="badge">⏱️ <span id="timerLabel">00:00:00</span></span>
+      <button class="btn primary" id="startBtn">Start</button>
+      <button class="btn danger" id="stopBtn" disabled>Stop</button>
+      <select id="timerCourse"></select>
+      <a class="btn" href="/courses.html">Cursos</a>
+      <a class="btn" href="/settings.html">Config</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="calendar-header">
+        <div class="nav">
+          <button class="btn" id="prevMonth">◀</button>
+          <h2 id="monthTitle">--</h2>
+          <button class="btn" id="nextMonth">▶</button>
+        </div>
+        <div class="row">
+          <button class="btn" id="goToday">Ir para hoje</button>
+        </div>
+      </div>
+
+      <div class="calendar-grid" id="calendar"></div>
+    </div>
+
+    <div class="card side">
+      <div class="section">
+        <h3 id="selectedDateTitle">Selecionar um dia</h3>
+        <div class="helper" id="selectedSummary">Clique em um dia no calendário para ver checklist, notas e pomodoro.</div>
+        <div style="margin-top:10px;">
+          <div class="progress"><div id="dayProgress"></div></div>
+          <div class="helper" style="margin-top:6px;">
+            <span id="dayProgressLabel">--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="row" style="justify-content: space-between;">
+          <b>Pomodoro</b>
+          <span class="badge" id="pomodoroLabel">25:00</span>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <button class="btn primary" id="pomodoroStart">Start 25</button>
+          <button class="btn" id="pomodoroBreak">Break 5</button>
+          <button class="btn danger" id="pomodoroStop">Parar</button>
+        </div>
+        <div class="helper" style="margin-top:8px;">
+          Dica prática: comece pela menor tarefa (≤ 10 min). O cérebro “entra no trilho” mais rápido.
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="row" style="justify-content: space-between;">
+          <b>Checklist do dia</b>
+          <button class="btn" id="nextActionBtn">Próxima ação</button>
+        </div>
+
+        <div class="split" style="margin-top:8px;">
+          <input id="newTaskTitle" placeholder="Nova tarefa (ex.: revisar notas)"/>
+          <input id="newTaskMinutes" type="number" min="0" placeholder="min (opcional)"/>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <button class="btn primary" id="addTaskBtn">Adicionar</button>
+        </div>
+
+        <div id="tasks"></div>
+      </div>
+
+      <div class="section">
+        <b>Anotações do dia</b>
+        <textarea id="notes" placeholder="Anotações, dúvidas, decisões, checklist do que revisar..."></textarea>
+        <div class="helper" id="notesStatus">Autosave...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Config</title>
+  <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+  <div class="topbar">
+    <div class="top-left">
+      <span class="badge"><b>Config</b>: capacidade por dia</span>
+      <span class="badge">Isso controla quantas horas você planeja por dia</span>
+    </div>
+    <div class="top-right">
+      <a class="btn" href="/">Voltar</a>
+      <a class="btn" href="/courses.html">Cursos</a>
+    </div>
+  </div>
+
+  <div class="container" style="grid-template-columns: 1fr 1fr;">
+    <div class="card side">
+      <div class="section">
+        <h3>Capacidade diária (minutos)</h3>
+        <div class="helper">Ex.: 150 = 2h30. Ao gerar cronograma de curso, ele respeita esses limites.</div>
+        <div id="grid" style="margin-top:12px; display:grid; gap:10px;"></div>
+        <div class="helper" id="status"></div>
+      </div>
+    </div>
+
+    <div class="card side">
+      <div class="section">
+        <h3>Ideias extras (foco / psicologia)</h3>
+        <div class="helper" style="margin-top:8px;">
+          Se quiser evoluir depois:<br/>
+          - Bloquear “modo foco” (esconder tarefas não essenciais enquanto o timer roda).<br/>
+          - Metas semanais por curso + gráfico simples.<br/>
+          - Recompensa: após bater meta, liberar “tempo livre planejado”.<br/>
+          - Revisão semanal automática no sábado (gerar tarefa “fechar semana”).<br/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/settings.js"></script>
+</body>
+</html>
